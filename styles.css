@@ -1,0 +1,220 @@
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* Global */
+body { font-family: 'Poppins', sans-serif; background: #faf7f2; color: #333; }
+
+/* Navbar */
+.navbar {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #8b1e3f; padding: 1rem 2rem; color: #fff; font-weight: 500;
+}
+.navbar .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; letter-spacing: 1px; }
+.navbar nav a { margin-left: 1.5rem; color: #ffd166; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+.navbar nav a:hover { color: #fff; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+    url("https://images.unsplash.com/photo-1555396273-367ea4eb4db5") center/cover no-repeat;
+  height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; color: #fff; padding: 2rem;
+}
+.hero h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; margin-bottom: 1rem; }
+.hero p { font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9; }
+
+/* Buttons */
+.btn {
+  background: #ffd166; color: #8b1e3f; padding: 0.9rem 1.8rem; border-radius: 40px; border: none;
+  font-weight: 600; cursor: pointer; transition: transform 0.3s, background 0.3s;
+}
+.btn:hover { background: #ffb703; transform: translateY(-3px); }
+
+/* Section headers */
+.menu h2, .cart h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: #8b1e3f; position: relative; display: inline-block; margin-bottom: 2rem; }
+.menu h2::after, .cart h2::after { content: ''; display: block; width: 60%; height: 3px; background: #ffd166; margin: 0.5rem auto 0; border-radius: 2px; }
+
+/* Menu grid */
+.menu { padding: 4rem 2rem; text-align: center; }
+.menu-grid { display: flex; justify-content: center; }
+
+/* Card */
+.card {
+  background: #fff; border-radius: 16px; overflow: hidden;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08); transition: transform 0.3s;
+  max-width: 400px;
+}
+.card:hover { transform: translateY(-6px); }
+.card img { width: 100%; height: 250px; object-fit: cover; }
+.card h3 { font-family: 'Playfair Display', serif; margin: 1rem 0 0.5rem; }
+.card p { font-size: 0.95rem; color: #555; padding: 0 1rem; margin-bottom: 0.8rem; }
+.price { font-weight: 600; color: #8b1e3f; display: block; margin-bottom: 1rem; font-size: 1.1rem; }
+
+/* Order Form */
+.cart { padding: 3rem 2rem; background: #faf7f2; border-top: 3px solid #8b1e3f; text-align: center; }
+.order-form { margin-top: 2rem; display: flex; flex-direction: column; align-items: center; }
+.order-form input, .order-form textarea {
+  padding: 0.8rem; margin-bottom: 1rem; border-radius: 8px; border: 1px solid #ccc; width: 300px;
+}
+
+/* Footer */
+footer { background: #8b1e3f; color: #ffd166; text-align: center; padding: 1.2rem; font-size: 0.9rem; }/* Special Container - Three columns */
+.special-container {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+/* Left column: Instructions */
+.instructions-box {
+  flex: 1 1 250px;
+  max-width: 300px;
+  background: #faf7f2;
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* Middle column: Dish + Order List */
+.dish-order {
+  flex: 2 1 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Dish card inside middle column */
+.dish-order .card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  padding: 1rem;
+}
+
+.dish-order .card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.dish-order .card h3 {
+  font-family: 'Playfair Display', serif;
+  margin: 0.8rem 0 0.4rem;
+}
+
+.dish-order .card p {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 0.5rem;
+}
+
+.dish-order .price {
+  font-weight: 600;
+  color: #8b1e3f;
+  margin-bottom: 0.8rem;
+}
+
+/* Order list */
+.cart {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 16px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+#orderList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#orderList li {
+  background: #faf7f2;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: #e63946;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+/* Right column: Order Details */
+.order-details {
+  flex: 1 1 250px;
+  max-width: 300px;
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Input fields and textarea */
+.order-input {
+  width: 100%;
+  font-size: 1.1rem;
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* Buttons */
+.order-details .btn,
+.dish-order .btn {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 40px;
+  background: #ffd166;
+  color: #8b1e3f;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.order-details .btn:hover,
+.dish-order .btn:hover {
+  background: #ffb703;
+  transform: translateY(-3px);
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .special-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .instructions-box,
+  .dish-order,
+  .order-details {
+    max-width: 100%;
+  }
+}
+.middle-box {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 16px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
