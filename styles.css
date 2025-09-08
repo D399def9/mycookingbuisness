@@ -1,4 +1,23 @@
-/* Reset */
+
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .special-container {
+    flex-direction: column;   /* stack boxes on top of each other */
+    gap: 20px;
+  }
+
+  .instructions-box,
+  .middle-box,
+  .order-details {
+    width: 100%;
+  }
+
+  .card img {
+    width: 100%;
+    height: auto;
+  }
+}
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 /* Global */
