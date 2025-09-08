@@ -23,10 +23,8 @@ document.querySelectorAll('.add-to-cart').forEach(btn => {
     const itemName = btn.dataset.item;
     const qtyInput = card.querySelector('.item-qty');
 
-    // Make sure we actually got the input
     const qty = qtyInput ? parseInt(qtyInput.value) || 1 : 1;
 
-    // Check if item already in cart
     const existing = cartItems.find(i => i.name === itemName);
     if (existing) {
       existing.qty += qty;
@@ -69,19 +67,26 @@ function sendWhatsApp(e) {
   let address = "Largo Carvilla 13";
   if (orderType === 'delivery') {
     address = deliveryAddressInput.value.trim();
-    if (!address) return alert('Please enter your delivery address!');
+    if (!address) return alert('Veuillez entrer votre adresse de livraison !');
   }
 
-  if (!name || cartItems.length === 0) return alert('Please add at least one item and your name!');
+  if (!name || cartItems.length === 0) return alert('Veuillez ajouter au moins un article et votre nom !');
 
-  // Build message
   const itemsText = cartItems.map(i => `${i.name} x${i.qty}`).join(', ');
 
-  let message = `Order from ${name}\nAddress: ${address}\nItems: ${itemsText}`;
-  if (extraNotes) message += `\nExtra Notes: ${extraNotes}`;
+  let message = `Commande de ${name}\nAdresse: ${address}\nArticles: ${itemsText}`;
+  if (extraNotes) message += `\nRemarques supplémentaires: ${extraNotes}`;
 
-  // Encode the message for URL
   const encodedMessage = encodeURIComponent(message);
   const whatsappNumber = '41768163440';
   window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
+}
+
+// Language toggle button
+const langBtn = document.getElementById('langBtn');
+if (langBtn) {
+  langBtn.addEventListener('click', () => {
+    // Redirect to English version
+    window.location.href = 'index.html';
+  });
 }

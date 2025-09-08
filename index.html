@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daily Special Order</title>
+  <title>Commande du Plat du Jour</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Poppins&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -11,81 +11,89 @@
 
   <!-- Navbar -->
   <header class="navbar">
-    <div class="logo">MyRestaurant</div>
+    <div class="logo">MonRestaurant</div>
     <nav>
-      <a href="#special">Special</a>
+      <a href="#special">Spécial</a>
     </nav>
+    <div class="lang-switch">
+      <button id="langBtn" onclick="window.location.href='index.html'">🇬🇧 Anglais</button>
+    </div>
   </header>
 
   <!-- Hero -->
   <section class="hero">
-    <h1>Today's Special</h1>
-    <p>Delicious meal delivered to your doorstep or pickup!</p>
-    <a href="#special" class="btn">See Special</a>
+    <h1>Spécial du jour</h1>
+    <p>Un délicieux repas livré à votre porte ou à emporter !</p>
+    <a href="#special" class="btn">Voir le spécial</a>
   </section>
 
   <!-- Special Dish with Order Form Side-by-Side -->
   <section class="menu" id="special">
-    <h2>Special Dish</h2>
+    <h2>Plat spécial</h2>
     <div class="special-container">
 
       <!-- Left column: Instructions -->
       <div class="instructions-box">
-        <h3>How to Order</h3>
+        <h3>Comment commander</h3>
         <p>
-          1️⃣ Click on the items you want to order.<br>
-          2️⃣ You can remove items before submitting your order.<br>
-          3️⃣ If you want delivery, select "Delivery" and enter your address below.<br>
-          4️⃣ Pickup address is fixed at Largo Carvilla 13 unless delivery is selected.<br>
-          5️⃣ You can write anything else you want in the "Extra Notes" box.
+          1️⃣ Cliquez sur les articles que vous souhaitez commander.<br>
+          2️⃣ Vous pouvez retirer des articles avant de confirmer votre commande.<br>
+          3️⃣ Si vous souhaitez une livraison, sélectionnez "Livraison" et saisissez votre adresse ci-dessous.<br>
+          4️⃣ L'adresse de retrait est Largo Carvilla 13 sauf si la livraison est sélectionnée.<br>
+          5️⃣ Vous pouvez écrire toute autre demande dans la case "Notes supplémentaires".
         </p>
       </div>
 
       <!-- Middle column: Combined Order + Dish Cards -->
       <div class="middle-box">
         <div class="cart">
-          <h2>Your Order</h2>
+          <h2>Votre commande</h2>
           <ul id="orderList"></ul>
         </div>
 
         <!-- Dish Card inside the same box -->
         <div class="card">
-          <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092" alt="Rice & Curry">
-          <h3>Rice & Curry</h3>
-          <p>Spicy Sri Lankan style curry served with fresh rice and papadam.</p>
+          <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092" alt="Riz & Curry">
+          <h3>Riz & Curry</h3>
+          <p>Curry sri-lankais épicé servi avec du riz frais et du papadam.</p>
           <span class="price">CHF 12</span>
 
           <!-- Quantity Input -->
-          <label>Qty: 
+          <label id="qtyLabel">Qté : 
             <input type="number" min="1" value="1" class="item-qty">
           </label>
 
-          <button class="btn add-to-cart" data-item="Rice & Curry">Add to Order</button>
+          <button class="btn add-to-cart" data-item="Riz & Curry">Ajouter à la commande</button>
         </div>
-
       </div>
 
       <!-- Right column: Name, Pickup/Delivery, Extra Notes, Send -->
       <div class="order-details">
-        <input type="text" id="name" placeholder="Your Name" class="order-input">
+        <input type="text" id="name" placeholder="Votre nom" class="order-input">
 
-        <p><strong>Pickup Address:</strong> Largo Carvilla 13</p>
-        <label><input type="radio" name="orderType" value="pickup" checked> Pickup</label>
-        <label><input type="radio" name="orderType" value="delivery"> Delivery</label>
+        <p><strong id="pickupAddressLabel">Adresse de retrait :</strong> Largo Carvilla 13</p>
 
-        <input type="text" id="deliveryAddress" placeholder="Enter your delivery address" class="order-input" style="display:none;">
+        <label>
+          <input type="radio" name="orderType" value="pickup" checked>
+          <span id="pickupLabel">À emporter</span>
+        </label>
+        <label>
+          <input type="radio" name="orderType" value="delivery">
+          <span id="deliveryLabel">Livraison</span>
+        </label>
 
-        <textarea id="extraNotes" placeholder="Write here if you want something extra" class="order-input" style="height:100px;"></textarea>
+        <input type="text" id="deliveryAddress" placeholder="Entrez votre adresse de livraison" class="order-input" style="display:none;">
 
-        <button type="submit" class="btn" onclick="sendWhatsApp(event)">Send via WhatsApp</button>
+        <textarea id="extraNotes" placeholder="Notes supplémentaires pour votre commande ?" class="order-input" style="height:100px;"></textarea>
+
+        <button type="submit" class="btn" onclick="sendWhatsApp(event)">Envoyer via WhatsApp</button>
       </div>
-
     </div>
   </section>
 
   <!-- Footer -->
   <footer>
-    &copy; 2025 MyRestaurant | WhatsApp Orders
+    &copy; 2025 MonRestaurant | Commandes WhatsApp
   </footer>
 
   <script src="script.js"></script>
