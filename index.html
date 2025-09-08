@@ -23,9 +23,9 @@
 
   <!-- Hero -->
   <section class="hero">
-    <h1>Today's Special</h1>
-    <p>Delicious meal delivered to your doorstep or for pickup!</p>
-    <a href="#special" class="btn">See Special</a>
+    <h1>Special of the Day</h1>
+    <p>A delicious meal delivered to your door or for pickup!</p>
+    <a href="#special" class="btn">See the special</a>
   </section>
 
   <!-- Special Dish and Order Form -->
@@ -35,13 +35,13 @@
 
       <!-- Left column -->
       <div class="instructions-box">
-        <h3>How to Order</h3>
+        <h3>Comment commander</h3>
         <p>
-          1️⃣ Click on the items you want to order.<br>
-          2️⃣ You can remove items before submitting your order.<br>
-          3️⃣ If you want delivery, select "Delivery" and enter your address below.<br>
-          4️⃣ Pickup address is Largo Carvilla 13 unless delivery is selected.<br>
-          5️⃣ You can write any additional requests in the "Extra Notes" box.
+          1️⃣ Cliquez sur les articles que vous souhaitez commander.<br>
+          2️⃣ Vous pouvez retirer des articles avant de confirmer votre commande.<br>
+          3️⃣ Si vous souhaitez une livraison, sélectionnez "Livraison" et saisissez votre adresse ci-dessous.<br>
+          4️⃣ L'adresse de retrait est 12, CH. DU CHAMP-D'ANIER CH-1209 GENÈVE sauf si la livraison est sélectionnée.<br>
+          5️⃣ Vous pouvez écrire toute autre demande dans la case "Notes supplémentaires".
         </p>
       </div>
 
@@ -62,14 +62,14 @@
             <input type="number" min="1" value="1" class="item-qty">
           </label>
 
-          <button class="btn add-to-cart" data-item="Rice & Curry">Add to Order</button>
+          <button class="btn add-to-cart" data-item="Rice & Curry">Add to order</button>
         </div>
       </div>
 
       <!-- Right column -->
       <div class="order-details">
-        <input type="text" id="name" placeholder="Your Name" class="order-input">
-        <p><strong id="pickupAddressLabel">Pickup Address:</strong> Largo Carvilla 13</p>
+        <input type="text" id="name" placeholder="Your name" class="order-input">
+        <p><strong id="pickupAddressLabel">Adresse de retrait :</strong> 12, CH. DU CHAMP-D'ANIER CH-1209 GENÈVE</p>
         <label>
           <input type="radio" name="orderType" value="pickup" checked>
           <span id="pickupLabel">Pickup</span>
@@ -79,7 +79,7 @@
           <span id="deliveryLabel">Delivery</span>
         </label>
         <input type="text" id="deliveryAddress" placeholder="Enter your delivery address" class="order-input" style="display:none;">
-        <textarea id="extraNotes" placeholder="Extra notes (e.g., quantity, preferences, etc.)" class="order-input" style="height:100px;"></textarea>
+        <textarea id="extraNotes" placeholder="Any extra notes for your order?" class="order-input" style="height:100px;"></textarea>
         <button type="submit" class="btn" onclick="sendWhatsApp(event)">Send via WhatsApp</button>
       </div>
 
