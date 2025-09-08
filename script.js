@@ -56,7 +56,7 @@ function renderOrderList() {
   });
 }
 
-// Send WhatsApp order
+// Send WhatsApp order (English)
 function sendWhatsApp(e) {
   e.preventDefault();
 
@@ -67,26 +67,25 @@ function sendWhatsApp(e) {
   let address = "Largo Carvilla 13";
   if (orderType === 'delivery') {
     address = deliveryAddressInput.value.trim();
-    if (!address) return alert('Veuillez entrer votre adresse de livraison !');
+    if (!address) return alert('Please enter your delivery address!');
   }
 
-  if (!name || cartItems.length === 0) return alert('Veuillez ajouter au moins un article et votre nom !');
+  if (!name || cartItems.length === 0) return alert('Please add at least one item and your name!');
 
   const itemsText = cartItems.map(i => `${i.name} x${i.qty}`).join(', ');
 
-  let message = `Commande de ${name}\nAdresse: ${address}\nArticles: ${itemsText}`;
-  if (extraNotes) message += `\nRemarques supplémentaires: ${extraNotes}`;
+  let message = `Order from ${name}\nAddress: ${address}\nItems: ${itemsText}`;
+  if (extraNotes) message += `\nExtra Notes: ${extraNotes}`;
 
   const encodedMessage = encodeURIComponent(message);
   const whatsappNumber = '41768163440';
   window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
 }
 
-// Language toggle button
+// Button to switch to French
 const langBtn = document.getElementById('langBtn');
 if (langBtn) {
   langBtn.addEventListener('click', () => {
-    // Redirect to English version
-    window.location.href = 'index.html';
+    window.location.href = 'french.html'; // French page
   });
 }
